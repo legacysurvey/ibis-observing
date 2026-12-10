@@ -1,9 +1,25 @@
 #! /bin/bash
 
+#unset SESSION_MANAGER
+#unset DBUS_SESSION_BUS_ADDRESS
+
+#export GNOME_SHELL_SESSION_MODE ubuntu
+#export XDG_SESSION_TYPE x11
+#gnome-session
+
+test x"$SHELL" = x"" && SHELL=/usr/bin/bash
+test x"$1" = x"" && set -- default
+
 unset SESSION_MANAGER
 unset DBUS_SESSION_BUS_ADDRESS
 
-export GNOME_SHELL_SESSION_MODE ubuntu
-export XDG_SESSION_TYPE x11
-gnome-session
+vncconfig -iconic &
 
+"$SHELL" -l << EOF
+source /home/declsp/.bashrc
+setenv XDG_SESSION_TYPE x11
+setenv XDG_CURRENT_DESKTOP XFCE
+dbus-launch --exit-with-session startxfce4
+EOF
+
+vncserver -kill $DISPLAY
