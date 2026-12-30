@@ -4,3 +4,4 @@ decbot-plan-5.json
 decbot-plan.fits
 decbot-plan.json
 *#
+__pycache__/
