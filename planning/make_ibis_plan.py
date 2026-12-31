@@ -8,11 +8,11 @@ This is the Python version of dstrategy_ibis.pro. For each night it writes to js
   DATE-FILTER.pdf             sky maps, and airmass against time
 
 Examples:
-  python make_ibis_plan.py --night 2026-12-15B --filter M490
-  python make_ibis_plan.py --night 2027-01-05 --filter M517 --stripes SGC-6 SGC-7
-  python make_ibis_plan.py --night 2027-01-05 --filter M517 --stripes Y1 --fill
-  python make_ibis_plan.py --night 2027-01-05 2027-01-06A --filter M464 --prioritize year
-  python make_ibis_plan.py --night 2027-01-05 --survey deep --filter M464 M490 --prioritize tilenum --max-airmass 1.6
+  python planning/make_ibis_plan.py --night 2026-12-15B --filter M490
+  python planning/make_ibis_plan.py --night 2027-01-05 --filter M517 --stripes SGC-6 SGC-7
+  python planning/make_ibis_plan.py --night 2027-01-05 --filter M517 --stripes Y1 --fill
+  python planning/make_ibis_plan.py --night 2027-01-05 2027-01-06A --filter M464 --prioritize year
+  python planning/make_ibis_plan.py --night 2027-01-05 --survey deep --filter M464 M490 --prioritize tilenum --max-airmass 1.6
 
 See docs/night-planning.md. Requires numpy, astropy and matplotlib.
 """
@@ -29,7 +29,7 @@ from night_outputs import plan_table, plot_night, write_json, write_tables
 from night_planning import (Night, design_lst, fields_overlap, local_sidereal_time, parse_night, schedule_night,
                             unit_vector, ut_datetime, wrap180)
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 PROPID = '2025B-479281'
 BLUE_TO_RED = ['M411', 'M438', 'M464', 'M490', 'M517']
 
@@ -327,7 +327,7 @@ def main(argv=None):
         report(args, plan, gaps, request)
 
         plan.meta.update(NIGHT=name, PROPID=args.propid,
-                         COMMAND=' '.join(['make_ibis_plan.py'] + list(sys.argv[1:] if argv is None else argv)))
+                         COMMAND=' '.join(['planning/make_ibis_plan.py'] + list(sys.argv[1:] if argv is None else argv)))
         write_json(args.outdir / f'{prefix}.json', plan, args.exptime, args.propid)
         if not args.no_pointing:
             write_json(args.outdir / f'{prefix}-pointing.json', plan[:1], 35, args.propid, pointing=True)

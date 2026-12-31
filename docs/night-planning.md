@@ -1,14 +1,14 @@
 # Planning a night of IBIS
 
-`make_ibis_plan.py` makes the plan for one or more nights with DECam. It is the
+`planning/make_ibis_plan.py` makes the plan for one or more nights with DECam. It is the
 Python version of `dstrategy_ibis.pro` in the "observing" repository. Run
 `git pull` first, so that the tile file includes last night's results.
 
 ```sh
-python make_ibis_plan.py --night 2026-12-15B --filter M490
-python make_ibis_plan.py --night 2027-01-05 --filter M517 --stripes SGC-6 SGC-7
-python make_ibis_plan.py --night 2027-01-05 --filter M517 --stripes Y1 --fill
-python make_ibis_plan.py --night 2027-01-05 2027-01-06A --filter M464 --prioritize year
+python planning/make_ibis_plan.py --night 2026-12-15B --filter M490
+python planning/make_ibis_plan.py --night 2027-01-05 --filter M517 --stripes SGC-6 SGC-7
+python planning/make_ibis_plan.py --night 2027-01-05 --filter M517 --stripes Y1 --fill
+python planning/make_ibis_plan.py --night 2027-01-05 2027-01-06A --filter M464 --prioritize year
 ```
 
 `--night` is the local date of the evening. The night is the time with the Sun
@@ -21,7 +21,7 @@ at least 15 degrees below the horizon. A letter after the date selects part of i
 | `C` | second half, starting an hour early |
 | `D` | first half, ending an hour late |
 
-`python make_ibis_plan.py --help` lists all options. The code needs numpy, astropy
+`python planning/make_ibis_plan.py --help` lists all options. The code needs numpy, astropy
 and matplotlib (`requirements.txt`) and downloads nothing.
 
 ## Files
